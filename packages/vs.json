@@ -1,0 +1,36 @@
+{
+  "token": "vs",
+  "kind": "formula",
+  "class_name": "Vs",
+  "desc": "A runtime version manager inspired by vfox",
+  "homepage": "https://github.com/unsdk/vs",
+  "license": "MIT",
+  "source": {
+    "type": "github_release",
+    "repo": "unsdk/vs"
+  },
+  "formula": {
+    "binary": "vs",
+    "livecheck": {
+      "strategy": "github_latest"
+    },
+    "platforms": {
+      "macos_arm": {
+        "asset": "vs-v{version}-aarch64-apple-darwin-full.tar.gz"
+      },
+      "macos_intel": {
+        "asset": "vs-v{version}-x86_64-apple-darwin-full.tar.gz"
+      },
+      "linux_arm": {
+        "asset": "vs-v{version}-aarch64-unknown-linux-gnu-full.tar.gz"
+      },
+      "linux_intel": {
+        "asset": "vs-v{version}-x86_64-unknown-linux-gnu-full.tar.gz"
+      }
+    },
+    "test": {
+      "assert_match": "version.to_s",
+      "shell_output": "#{bin}/vs --version"
+    }
+  }
+}
