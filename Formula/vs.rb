@@ -37,4 +37,5 @@ class Vs < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/vs --version")
   end
+
 end
